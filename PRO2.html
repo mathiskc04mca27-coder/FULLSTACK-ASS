@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Function Concepts</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+        h2 { color: #2c3e50; text-align: center; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #2980b9; }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 5px solid #3498db;
+            display: none; /* Hidden until button is clicked */
+        }
+        .concept-tag {
+            font-size: 0.7rem;
+            background: #e1e1e1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #555;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Book Processor</h2>
+    
+    <div class="input-group">
+        <label>Book Title:</label>
+        <input type="text" id="bookTitle" placeholder="e.g. the great gatsby">
+    </div>
+
+    <div class="input-group">
+        <label>Original Price ($):</label>
+        <input type="number" id="bookPrice" placeholder="e.g. 50">
+    </div>
+
+    <button onclick="handleProcess()">Process Book Data</button>
+
+    <div id="result">
+        <!-- Results will appear here -->
+    </div>
+</div>
+
+<script>
+    // ===================================================
+    // 1. USER-DEFINED FUNCTIONS
+    // These are logic blocks we create ourselves.
+    // ===================================================
+
+    // User-Defined Function: To calculate a 20% discount
+    function calculateDiscount(price) {
+        const discountRate = 0.20;
+        return price - (price * discountRate);
+    }
+
+    // User-Defined Function: To format the string (Title Case)
+    // It accepts a string and returns it with the first letter capitalized
+    const formatTitle = (text) => {
+        if (!text) return "";
+        // Inside here, we will use Standard Functions
+        return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+    };
+
+    // User-Defined Function: Main logic to update the UI
+    function handleProcess() {
+        // --- A. Using STANDARD FUNCTIONS to get values ---
+        const titleInput = document.getElementById('bookTitle').value; 
+        const priceInput = document.getElementById('bookPrice').value;
+        const resultDiv = document.getElementById('result');
+
+        // Validation using Standard Function: isNaN()
+        if (titleInput === "" || isNaN(priceInput) || priceInput <= 0) {
+            alert("Please enter valid data!"); // Standard Function: alert()
+            return;
+        }
+
+        // --- B. Calling our USER-DEFINED FUNCTIONS ---
+        const finalTitle = formatTitle(titleInput);
+        const discountedPrice = calculateDiscount(parseFloat(priceInput));
+
+        // --- C. Using STANDARD FUNCTIONS for final formatting ---
+        // toFixed(2) is a standard function for rounding decimals
+        const fixedPrice = discountedPrice.toFixed(2); 
+        
+        // Displaying the result
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = `
+            <strong>Processed Result:</strong><br>
+            Title: ${finalTitle} <span class="concept-tag">User-Defined + .toUpperCase()</span><br>
+            Discounted: $${fixedPrice} <span class="concept-tag">User-Defined + .toFixed()</span><br>
+            <small style="color:gray">Status: Processed at ${new Date().toLocaleTimeString()}</small>
+        `;
+
+        // Standard Function: console.log for debugging
+        console.log("Book Processed Successfully.");
+    }
+</script>
+
+</body>
+</html>
